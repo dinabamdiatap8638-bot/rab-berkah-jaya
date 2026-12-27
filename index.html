@@ -5,39 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Surat Penawaran Harga &amp; RAB Kanopi - Berkah Jaya</title>
   <style>
-    @page { size: A4; margin: 14mm; }
+    @page { size: A4 portrait; margin: 8mm; }
     * { box-sizing: border-box; }
     body {
       font-family: Arial, Helvetica, sans-serif;
       color: #1f2937;
       background: #f3f4f6;
       margin: 0;
-      padding: 16px;
-      line-height: 1.45;
+      padding: 10px;
+      font-size: 11.5px;
+      line-height: 1.32;
     }
     .sheet {
-      max-width: 1080px;
+      max-width: 1060px;
       margin: 0 auto;
       background: #ffffff;
-      padding: 24px 28px;
+      padding: 14px 18px;
       border: 1px solid #d1d5db;
-      border-radius: 8px;
+      border-radius: 6px;
     }
     .bj-toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-      padding: 12px;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border-radius: 6px;
     }
     .bj-btn {
-      padding: 9px 14px;
+      padding: 6px 11px;
       border: 0;
-      border-radius: 6px;
-      font-size: 13px;
+      border-radius: 5px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -45,132 +46,198 @@
     .bj-btn-add { background: #2563eb; color: #fff; }
     .bj-btn-reset { background: #e5e7eb; color: #111827; }
     .bj-btn-del {
-      padding: 3px 8px;
+      padding: 2px 6px;
       border: 0;
       border-radius: 4px;
       background: #fee2e2;
       color: #991b1b;
       font-weight: 700;
       cursor: pointer;
+      font-size: 11px;
     }
     .kop {
-      border-bottom: 3px solid #111827;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
+      border-bottom: 2px solid #111827;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      align-items: flex-start;
       flex-wrap: wrap;
     }
-    .kop h1 { margin: 0; font-size: 22px; letter-spacing: 0.4px; }
-    .kop p { margin: 3px 0; font-size: 13px; color: #374151; }
+    .kop h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; }
+    .kop p { margin: 1px 0; font-size: 11px; color: #374151; }
     .kop-date {
       text-align: right;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 4px;
+      gap: 2px;
     }
-    .kop-date label { font-size: 13px; font-weight: 700; color: #111827; }
+    .kop-date label { font-size: 11px; font-weight: 700; color: #111827; }
     .kop-date input.date-input {
-      padding: 5px 8px;
+      padding: 3px 6px;
       border: 1px solid #9ca3af;
       border-radius: 4px;
-      font-size: 13px;
+      font-size: 11px;
       color: #1f2937;
       background: #ffffff;
     }
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px 18px;
-      margin-bottom: 18px;
-      font-size: 13.5px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px 12px;
+      margin-bottom: 10px;
     }
-    .meta-grid label { display: block; font-size: 12px; color: #4b5563; margin-bottom: 3px; }
+    .meta-grid label { display: block; font-size: 10.5px; color: #4b5563; margin-bottom: 2px; }
     .meta-grid input {
       width: 100%;
-      padding: 6px 8px;
+      padding: 4px 6px;
       border: 1px solid #9ca3af;
       border-radius: 4px;
-      font-size: 13.5px;
+      font-size: 11.5px;
     }
-    .table-wrap { overflow-x: auto; margin-bottom: 16px; }
+    .table-wrap { overflow-x: auto; margin-bottom: 10px; }
     table {
       width: 100%;
-      min-width: 820px;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 11px;
     }
     th, td {
       border: 1px solid #9ca3af;
-      padding: 7px 8px;
+      padding: 4px 6px;
       vertical-align: middle;
     }
     th { background: #e5e7eb; text-align: left; }
-    .sec-row td { background: #f3f4f6; font-weight: 700; }
     .num { text-align: right; white-space: nowrap; }
     .center { text-align: center; }
     td input.cell-input {
-      width: 92px;
-      padding: 4px 6px;
+      width: 74px;
+      padding: 2px 4px;
       border: 1px solid #cbd5e1;
-      border-radius: 4px;
+      border-radius: 3px;
       text-align: right;
-      font-size: 13px;
+      font-size: 11px;
     }
-    td input.sat-input {
-      width: 62px;
-      text-align: center;
-    }
+    td input.price { width: 96px; }
+    td input.sat-input { width: 52px; text-align: center; }
+    td input.item-input,
     td input.note-input {
       width: 100%;
-      min-width: 135px;
-      padding: 4px 6px;
+      padding: 2px 5px;
       border: 1px solid #cbd5e1;
-      border-radius: 4px;
-      font-size: 12.5px;
+      border-radius: 3px;
+      font-size: 11px;
     }
     .summary {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-top: 12px;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 10px;
+      margin-top: 8px;
+      page-break-inside: avoid;
+      break-inside: avoid;
     }
     .box {
       border: 1px solid #d1d5db;
-      border-radius: 6px;
-      padding: 12px 14px;
+      border-radius: 5px;
+      padding: 8px 11px;
       background: #fafafa;
-      font-size: 13.5px;
+      font-size: 11.5px;
     }
-    .box h3 { margin: 0 0 8px 0; font-size: 14px; }
-    .tot-line { display: flex; justify-content: space-between; margin: 4px 0; }
+    .box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+    .box h3 { margin: 0; font-size: 12px; }
+    .mode-select {
+      padding: 2px 6px;
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+      font-size: 11px;
+      background: #ffffff;
+      color: #111827;
+      font-weight: 600;
+    }
+    .tot-line { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin: 3px 0; }
+    .term-left { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .pct-input {
+      width: 46px;
+      padding: 1px 4px;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      text-align: right;
+      font-size: 11px;
+      background: #ffffff;
+    }
+    .term-note {
+      width: 100%;
+      margin-top: 4px;
+      padding: 3px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      font-size: 10.5px;
+      background: #ffffff;
+    }
+    .pct-warn {
+      margin-top: 3px;
+      font-size: 10px;
+      color: #b91c1c;
+      font-weight: 700;
+      display: none;
+    }
     .tot-main {
-      font-size: 16px;
+      font-size: 13.5px;
       font-weight: 700;
       border-top: 1px solid #9ca3af;
-      padding-top: 6px;
-      margin-top: 6px;
+      padding-top: 4px;
+      margin-top: 4px;
     }
+    .dp-only { display: none; }
     .sign {
-      margin-top: 26px;
+      margin-top: 12px;
       display: flex;
       justify-content: flex-end;
+      page-break-inside: avoid;
+      break-inside: avoid;
     }
-    .sign-box { width: 260px; text-align: center; font-size: 13.5px; }
-    .sign-space { height: 64px; }
+    .sign-box { width: 210px; text-align: center; font-size: 11.5px; }
+    .sign-space { height: 38px; }
+    @media (max-width: 720px) {
+      .meta-grid, .summary { grid-template-columns: 1fr; }
+    }
     @media print {
-      body { background: #fff; padding: 0; }
-      .sheet { border: 0; padding: 0; max-width: none; }
-      .table-wrap { overflow: visible; }
-      table { min-width: 0; }
-      .bj-toolbar, .bj-btn-reset, .bj-btn-add, .bj-btn-del, th.col-act, td.col-act { display: none !important; }
-      input, td input.cell-input, td input.note-input, .kop-date input.date-input {
+      body { background: #fff; padding: 0; font-size: 10.2px; line-height: 1.24; }
+      .sheet {
+        border: 0;
+        padding: 0;
+        max-width: none;
+        width: 100%;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .table-wrap { overflow: visible; margin-bottom: 6px; }
+      table { min-width: 0; font-size: 9.8px; }
+      th, td { padding: 3px 4px; }
+      .kop { margin-bottom: 6px; padding-bottom: 5px; }
+      .meta-grid { gap: 4px 8px; margin-bottom: 6px; }
+      .summary { gap: 8px; margin-top: 6px; }
+      .box { padding: 6px 8px; font-size: 10px; }
+      .sign { margin-top: 8px; }
+      .sign-space { height: 28px; }
+      .bj-toolbar, .bj-btn-reset, .bj-btn-add, .bj-btn-del, th.col-act, td.col-act, .pct-warn { display: none !important; }
+      input, td input.cell-input, td input.item-input, td input.note-input,
+      .kop-date input.date-input, .mode-select, .pct-input, .term-note {
         border: 0;
         padding: 0;
         background: transparent;
+        appearance: none;
+        -webkit-appearance: none;
       }
+      input::placeholder { color: transparent; }
     }
   </style>
 </head>
@@ -178,7 +245,7 @@
   <div class="sheet">
     <div class="bj-toolbar">
       <button type="button" class="bj-btn bj-btn-pdf" onclick="window.print()">Simpan / Cetak PDF</button>
-      <button type="button" class="bj-btn bj-btn-add" onclick="addRabRow('B')">+ Tambah Item / Baris</button>
+      <button type="button" class="bj-btn bj-btn-add" onclick="addRabRow()">+ Tambah Item / Baris</button>
       <button type="button" class="bj-btn bj-btn-reset" onclick="resetDefaults()">Reset Angka Awal</button>
     </div>
 
@@ -186,8 +253,7 @@
       <div>
         <h1>BERKAH JAYA</h1>
         <p>Spesialis Konstruksi Baja, Kanopi, Mezzanine, Railing &amp; Renovasi Sipil</p>
-        <p>Alamat: Jl. Jarakosta, RT.001/RW.003, Bekasi</p>
-        <p>WhatsApp: 0821-3059-2290</p>
+        <p>Alamat: Jl. Jarakosta, RT.001/RW.003, Bekasi | WA: 0821-3059-2290</p>
       </div>
       <div class="kop-date">
         <label for="tgl-surat">Tanggal:</label>
@@ -214,123 +280,58 @@
       <table id="rab-table">
         <thead>
           <tr>
-            <th style="width:44px;">No</th>
+            <th class="center" style="width:36px;">No</th>
             <th>Uraian Pekerjaan &amp; Spesifikasi</th>
-            <th class="center" style="width:105px;">Volume</th>
-            <th class="center" style="width:76px;">Sat</th>
-            <th class="num" style="width:130px;">Harga Satuan</th>
-            <th class="num" style="width:140px;">Jumlah (Rp)</th>
-            <th style="width:170px;">Catatan Revisi</th>
-            <th class="center col-act" style="width:46px;">Aksi</th>
+            <th class="center" style="width:82px;">Volume</th>
+            <th class="center" style="width:62px;">Sat</th>
+            <th class="num" style="width:106px;">Harga Satuan</th>
+            <th class="num" style="width:112px;">Jumlah (Rp)</th>
+            <th style="width:140px;">Catatan Revisi</th>
+            <th class="center col-act" style="width:38px;">Aksi</th>
           </tr>
         </thead>
-        <tbody>
-          <tr class="sec-row"><td colspan="8">A. PEKERJAAN KANOPI DEPAN (Atap uPVC Double Layer)</td></tr>
-          <tr class="item-row" data-section="A">
-            <td class="center">1</td>
-            <td>Kanopi Depan (6 &times; 1,15 m = 6,90 m&sup2;)</td>
-            <td class="center"><input class="cell-input vol" type="number" step="0.01" value="6.90" /></td>
-            <td class="center">m&sup2;</td>
-            <td class="num"><input class="cell-input price" type="number" step="1000" value="1000000" /></td>
-            <td class="num sub">Rp0</td>
-            <td><input class="note-input" type="text" placeholder="Catatan / revisi..." /></td>
-            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">&times;</button></td>
-          </tr>
-          <tr class="item-row" data-section="A">
-            <td class="center">2</td>
-            <td>Tambah Tiang Hollow 100&times;100 + Baseplate</td>
-            <td class="center"><input class="cell-input vol" type="number" step="1" value="2" /></td>
-            <td class="center">btg</td>
-            <td class="num"><input class="cell-input price" type="number" step="1000" value="1150000" /></td>
-            <td class="num sub">Rp0</td>
-            <td><input class="note-input" type="text" placeholder="Catatan / revisi..." /></td>
-            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">&times;</button></td>
-          </tr>
-          <tr class="item-row" data-section="A">
-            <td class="center">3</td>
-            <td>Pasang Anchor Bolt</td>
-            <td class="center"><input class="cell-input vol" type="number" step="1" value="8" /></td>
-            <td class="center">pcs</td>
-            <td class="num"><input class="cell-input price" type="number" step="1000" value="75000" /></td>
-            <td class="num sub">Rp0</td>
-            <td><input class="note-input" type="text" placeholder="Catatan / revisi..." /></td>
-            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">&times;</button></td>
-          </tr>
-          <tr class="item-row" data-section="A">
-            <td class="center">4</td>
-            <td>Dinding Tembok (pasangan, plester, aci &amp; cat)</td>
-            <td class="center"><input class="cell-input vol" type="number" step="0.01" value="0" /></td>
-            <td class="center">m&sup2;</td>
-            <td class="num"><input class="cell-input price" type="number" step="1000" value="1000000" /></td>
-            <td class="num sub">Rp0</td>
-            <td><input class="note-input" type="text" placeholder="Catatan / revisi..." /></td>
-            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">&times;</button></td>
-          </tr>
-
-          <tr class="sec-row"><td colspan="8">B. PEKERJAAN KANOPI BELAKANG (Atap uPVC Double Layer)</td></tr>
-          <tr class="item-row" data-section="B">
-            <td class="center">1</td>
-            <td>Kanopi Belakang (sesuai ukuran survei)</td>
-            <td class="center"><input class="cell-input vol" type="number" step="0.01" value="0" /></td>
-            <td class="center">m&sup2;</td>
-            <td class="num"><input class="cell-input price" type="number" step="1000" value="1000000" /></td>
-            <td class="num sub">Rp0</td>
-            <td><input class="note-input" type="text" placeholder="Catatan / revisi..." /></td>
-            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">&times;</button></td>
-          </tr>
-          <tr class="item-row" data-section="B">
-            <td class="center">2</td>
-            <td>Tambah Tiang Hollow 100&times;100 + Baseplate</td>
-            <td class="center"><input class="cell-input vol" type="number" step="1" value="2" /></td>
-            <td class="center">btg</td>
-            <td class="num"><input class="cell-input price" type="number" step="1000" value="1150000" /></td>
-            <td class="num sub">Rp0</td>
-            <td><input class="note-input" type="text" placeholder="Catatan / revisi..." /></td>
-            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">&times;</button></td>
-          </tr>
-          <tr class="item-row" data-section="B">
-            <td class="center">3</td>
-            <td>Pasang Anchor Bolt</td>
-            <td class="center"><input class="cell-input vol" type="number" step="1" value="8" /></td>
-            <td class="center">pcs</td>
-            <td class="num"><input class="cell-input price" type="number" step="1000" value="75000" /></td>
-            <td class="num sub">Rp0</td>
-            <td><input class="note-input" type="text" placeholder="Catatan / revisi..." /></td>
-            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">&times;</button></td>
-          </tr>
-          <tr class="item-row" data-section="B">
-            <td class="center">4</td>
-            <td>Dinding Tembok (pasangan, plester, aci &amp; cat)</td>
-            <td class="center"><input class="cell-input vol" type="number" step="0.01" value="0" /></td>
-            <td class="center">m&sup2;</td>
-            <td class="num"><input class="cell-input price" type="number" step="1000" value="1000000" /></td>
-            <td class="num sub">Rp0</td>
-            <td><input class="note-input" type="text" placeholder="Catatan / revisi..." /></td>
-            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">&times;</button></td>
-          </tr>
-        </tbody>
+        <tbody id="rab-tbody"></tbody>
       </table>
     </div>
 
     <div class="summary">
       <div class="box">
         <h3>Ringkasan Biaya</h3>
-        <div class="tot-line"><span>Subtotal Bagian A</span><strong id="sub-a">Rp0</strong></div>
-        <div class="tot-line"><span>Subtotal Bagian B</span><strong id="sub-b">Rp0</strong></div>
-        <div class="tot-line tot-main"><span>Total Keseluruhan</span><span id="grand-total">Rp0</strong></div>
+        <div class="tot-line tot-main"><span>Total Keseluruhan</span><span id="grand-total">Rp0</span></div>
+        <div class="tot-line"><span>Skema</span><strong id="skema-label">Tanpa DP</strong></div>
       </div>
       <div class="box">
-        <h3>Termin Pembayaran (Tanpa DP)</h3>
-        <div class="tot-line"><span>Termin I (40% - Material &amp; Mulai)</span><span id="t1">Rp0</span></div>
-        <div class="tot-line"><span>Termin II (50% - Progres 70-80%)</span><span id="t2">Rp0</span></div>
-        <div class="tot-line"><span>Pelunasan (10% - Serah Terima)</span><span id="t3">Rp0</span></div>
+        <div class="box-head">
+          <h3>Termin Pembayaran</h3>
+          <select id="mode-dp" class="mode-select" onchange="applyPaymentMode()">
+            <option value="tanpa_dp" selected>Tanpa DP (40-50-10)</option>
+            <option value="dengan_dp">DP Awal (20-30-40-10)</option>
+          </select>
+        </div>
+        <div class="tot-line dp-only" id="row-dp">
+          <span class="term-left">DP Awal <input id="pct-dp" class="pct-input" type="number" min="0" max="100" step="1" value="20" />%</span>
+          <strong id="val-dp">Rp0</strong>
+        </div>
+        <div class="tot-line">
+          <span class="term-left">Termin I <input id="pct-1" class="pct-input" type="number" min="0" max="100" step="1" value="40" />% (Material &amp; Mulai)</span>
+          <strong id="val-1">Rp0</strong>
+        </div>
+        <div class="tot-line">
+          <span class="term-left">Termin II <input id="pct-2" class="pct-input" type="number" min="0" max="100" step="1" value="50" />% (Progres 70-80%)</span>
+          <strong id="val-2">Rp0</strong>
+        </div>
+        <div class="tot-line">
+          <span class="term-left">Pelunasan <input id="pct-3" class="pct-input" type="number" min="0" max="100" step="1" value="10" />% (Serah Terima)</span>
+          <strong id="val-3">Rp0</strong>
+        </div>
+        <div id="pct-warn" class="pct-warn">Total persentase saat ini: <span id="pct-sum">100</span>% (sebaiknya 100%)</div>
+        <input id="term-note" class="term-note" type="text" value="All-In Terima Beres — sesuai kesepakatan" placeholder="Catatan termin..." />
       </div>
     </div>
 
     <div class="sign">
       <div class="sign-box">
-        <p>Hormat kami,</p>
-        <p><strong>Berkah Jaya</strong></p>
+        <p>Hormat kami, <strong>Berkah Jaya</strong></p>
         <div class="sign-space"></div>
         <p><strong><u>Risma Nurmayanti</u></strong></p>
       </div>
@@ -338,82 +339,118 @@
   </div>
 
   <script>
-    const fmtRp = (n) => 'Rp' + Math.round(n || 0).toLocaleString('id-ID');
+    const INITIAL_ITEMS = [
+      { name: 'Kanopi Depan - Atap uPVC Double Layer (6 x 1,15 m)', vol: 6.9, sat: 'm2', price: 1000000, note: '' },
+      { name: 'Tiang Hollow 100x100 + Baseplate (Depan)', vol: 2, sat: 'btg', price: 1150000, note: '' },
+      { name: 'Anchor Bolt (Depan)', vol: 8, sat: 'pcs', price: 75000, note: '' },
+      { name: 'Dinding Tembok (pasangan, plester, aci & cat)', vol: 0, sat: 'm2', price: 1000000, note: '' },
+      { name: 'Kanopi Belakang - Atap uPVC Double Layer', vol: 0, sat: 'm2', price: 1000000, note: '' },
+      { name: 'Tiang Hollow 100x100 + Baseplate (Belakang)', vol: 2, sat: 'btg', price: 1150000, note: '' },
+      { name: 'Anchor Bolt (Belakang)', vol: 8, sat: 'pcs', price: 75000, note: '' }
+    ];
 
-    function bindRowEvents(row) {
-      row.querySelectorAll('.vol, .price').forEach((inp) => {
-        inp.addEventListener('input', recalculate);
+    const fmtRp = (n) => 'Rp' + Math.round(n || 0).toLocaleString('id-ID');
+    let currentTotal = 0;
+
+    function createRow(item = {}) {
+      const tr = document.createElement('tr');
+      tr.className = 'item-row';
+      tr.innerHTML = `
+        <td class="center row-no"></td>
+        <td><input class="item-input" type="text" value="${(item.name || '').replace(/"/g, '&quot;')}" placeholder="Uraian pekerjaan..." /></td>
+        <td class="center"><input class="cell-input vol" type="number" step="0.01" value="${item.vol ?? 0}" /></td>
+        <td class="center"><input class="cell-input sat-input" type="text" value="${item.sat || 'm2'}" /></td>
+        <td class="num"><input class="cell-input price" type="number" step="1000" value="${item.price ?? 0}" /></td>
+        <td class="num sub">Rp0</td>
+        <td><input class="note-input" type="text" value="${(item.note || '').replace(/"/g, '&quot;')}" placeholder="Catatan / revisi..." /></td>
+        <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">&times;</button></td>
+      `;
+      tr.querySelectorAll('.vol, .price').forEach((inp) => inp.addEventListener('input', recalculate));
+      return tr;
+    }
+
+    function renumberRows() {
+      document.querySelectorAll('#rab-tbody tr.item-row').forEach((tr, idx) => {
+        tr.querySelector('.row-no').textContent = idx + 1;
       });
     }
 
-    function addRabRow(section = 'B') {
-      const tbody = document.querySelector('#rab-table tbody');
-      const tr = document.createElement('tr');
-      tr.className = 'item-row';
-      tr.dataset.section = section;
-      tr.innerHTML = `
-        <td class="center">+</td>
-        <td><input class="note-input" type="text" placeholder="Nama pekerjaan tambahan..." /></td>
-        <td class="center"><input class="cell-input vol" type="number" step="0.01" value="1" /></td>
-        <td class="center"><input class="cell-input sat-input" type="text" value="unit" /></td>
-        <td class="num"><input class="cell-input price" type="number" step="1000" value="0" /></td>
-        <td class="num sub">Rp0</td>
-        <td><input class="note-input" type="text" placeholder="Catatan / revisi..." /></td>
-        <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">&times;</button></td>
-      `;
-      tbody.appendChild(tr);
-      bindRowEvents(tr);
+    function addRabRow() {
+      const tbody = document.getElementById('rab-tbody');
+      tbody.appendChild(createRow({ name: '', vol: 1, sat: 'unit', price: 0, note: '' }));
+      renumberRows();
       recalculate();
     }
 
     function removeRow(btn) {
-      const rows = document.querySelectorAll('#rab-table tbody tr.item-row');
+      const rows = document.querySelectorAll('#rab-tbody tr.item-row');
       if (rows.length <= 1) return;
       btn.closest('tr').remove();
+      renumberRows();
       recalculate();
     }
 
+    function applyPaymentMode() {
+      const mode = document.getElementById('mode-dp').value;
+      const rowDp = document.getElementById('row-dp');
+      const pctDp = document.getElementById('pct-dp');
+      const pct1 = document.getElementById('pct-1');
+      const pct2 = document.getElementById('pct-2');
+      const pct3 = document.getElementById('pct-3');
+      const label = document.getElementById('skema-label');
+
+      if (mode === 'dengan_dp') {
+        rowDp.style.display = 'flex';
+        pctDp.value = 20;
+        pct1.value = 30;
+        pct2.value = 40;
+        pct3.value = 10;
+        label.textContent = 'DP Awal';
+      } else {
+        rowDp.style.display = 'none';
+        pctDp.value = 0;
+        pct1.value = 40;
+        pct2.value = 50;
+        pct3.value = 10;
+        label.textContent = 'Tanpa DP';
+      }
+      updateTerms();
+    }
+
+    function updateTerms() {
+      const isDp = document.getElementById('mode-dp').value === 'dengan_dp';
+      const pDp = isDp ? (parseFloat(document.getElementById('pct-dp').value) || 0) : 0;
+      const p1 = parseFloat(document.getElementById('pct-1').value) || 0;
+      const p2 = parseFloat(document.getElementById('pct-2').value) || 0;
+      const p3 = parseFloat(document.getElementById('pct-3').value) || 0;
+
+      document.getElementById('val-dp').textContent = fmtRp(currentTotal * pDp / 100);
+      document.getElementById('val-1').textContent = fmtRp(currentTotal * p1 / 100);
+      document.getElementById('val-2').textContent = fmtRp(currentTotal * p2 / 100);
+      document.getElementById('val-3').textContent = fmtRp(currentTotal * p3 / 100);
+
+      const sumPct = pDp + p1 + p2 + p3;
+      const warn = document.getElementById('pct-warn');
+      document.getElementById('pct-sum').textContent = sumPct;
+      warn.style.display = Math.abs(sumPct - 100) < 0.001 ? 'none' : 'block';
+    }
+
     function recalculate() {
-      const rows = Array.from(document.querySelectorAll('#rab-table tbody tr.item-row'));
-      let sumA = 0, sumB = 0;
-      rows.forEach((row) => {
-        const section = row.dataset.section || 'A';
+      let total = 0;
+      document.querySelectorAll('#rab-tbody tr.item-row').forEach((row) => {
         const vol = parseFloat(row.querySelector('.vol')?.value) || 0;
         const price = parseFloat(row.querySelector('.price')?.value) || 0;
         const sub = vol * price;
         row.querySelector('.sub').textContent = fmtRp(sub);
-        if (section === 'A') sumA += sub;
-        else sumB += sub;
+        total += sub;
       });
-      const total = sumA + sumB;
-      document.getElementById('sub-a').textContent = fmtRp(sumA);
-      document.getElementById('sub-b').textContent = fmtRp(sumB);
+      currentTotal = total;
       document.getElementById('grand-total').textContent = fmtRp(total);
-      document.getElementById('t1').textContent = fmtRp(total * 0.4);
-      document.getElementById('t2').textContent = fmtRp(total * 0.5);
-      document.getElementById('t3').textContent = fmtRp(total * 0.1);
+      updateTerms();
     }
 
     function resetDefaults() {
-      const defaults = [
-        [6.90, 1000000], [2, 1150000], [8, 75000], [0, 1000000],
-        [0, 1000000], [2, 1150000], [8, 75000], [0, 1000000]
-      ];
-      const rows = Array.from(document.querySelectorAll('#rab-table tbody tr.item-row'));
-      rows.slice(8).forEach((r) => r.remove());
-      rows.slice(0, 8).forEach((row, i) => {
-        row.querySelector('.vol').value = defaults[i][0];
-        row.querySelector('.price').value = defaults[i][1];
-        const note = row.querySelector('.note-input');
-        if (note) note.value = '';
-      });
-      document.getElementById('tgl-surat').value = '2026-12-27';
-      document.getElementById('hp-klien').value = '';
-      recalculate();
-    }
-
-    document.querySelectorAll('#rab-table tbody tr.item-row').forEach(bindRowEvents);
-    recalculate();
-  </script>
-</body>
-</html>
+      const tbody = document.getElementById('rab-tbody');
+      tbody.innerHTML = '';
+      INITIAL_ITEMS.forEach((item) => tbody.appendChild(createRow(item)));
+      document.getElementById('tgl-surat').value = '
